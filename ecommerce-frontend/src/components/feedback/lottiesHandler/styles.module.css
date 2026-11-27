@@ -1,0 +1,181 @@
+/* ============================================
+   LottiesHandler Styles
+   Centered, animated feedback state
+   ============================================ */
+
+/* Full-area wrapper — centers content in the middle of the page */
+.lottiesHandler {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    /* Fill the viewport minus a small top offset, so it appears
+     "in the middle of the page" even when its parent has no height */
+    min-height: 60vh;
+    width: 100%;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-family: var(--font-family-base);
+
+    position: relative;
+    animation: handlerEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft halo behind the lottie */
+.lottiesHandler::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            rgba(236, 85, 43, 0.12) 0%,
+            rgba(244, 237, 228, 0.35) 55%,
+            transparent 75%);
+    filter: blur(6px);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulseHalo 3.5s ease-in-out infinite;
+}
+
+/* Lottie canvas wrapper */
+.lottiesHandler__lottie {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    z-index: 1;
+    animation: floaty 4s ease-in-out infinite;
+}
+
+/* Message text */
+.lottiesHandler__message {
+    position: relative;
+    z-index: 1;
+    margin: 0.25rem 0 0;
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--color-text-secondary);
+    max-width: 420px;
+    animation: messageIn 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Type modifiers ---------- */
+
+.lottiesHandler--error .lottiesHandler__message {
+    color: var(--color-primary);
+}
+
+.lottiesHandler--error::before {
+    background: radial-gradient(circle,
+            rgba(236, 85, 43, 0.18) 0%,
+            rgba(244, 237, 228, 0.35) 55%,
+            transparent 75%);
+}
+
+.lottiesHandler--sucess .lottiesHandler__message {
+    color: var(--color-success);
+}
+
+.lottiesHandler--sucess::before {
+    background: radial-gradient(circle,
+            rgba(129, 178, 154, 0.2) 0%,
+            rgba(244, 237, 228, 0.3) 55%,
+            transparent 75%);
+}
+
+.lottiesHandler--empty .lottiesHandler__message,
+.lottiesHandler--notFound .lottiesHandler__message {
+    color: var(--color-text-secondary);
+}
+
+.lottiesHandler--loading .lottiesHandler__message {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes handlerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floaty {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes pulseHalo {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lottiesHandler,
+    .lottiesHandler__lottie,
+    .lottiesHandler__message,
+    .lottiesHandler::before {
+        animation: none !important;
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+    .lottiesHandler {
+        min-height: 50vh;
+        padding: 1.5rem 1rem;
+    }
+
+    .lottiesHandler__lottie {
+        width: 160px;
+        height: 160px;
+    }
+
+    .lottiesHandler__message {
+        font-size: 1rem;
+    }
+}
