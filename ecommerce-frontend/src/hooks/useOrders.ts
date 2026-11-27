@@ -29,6 +29,7 @@ const useOrders = () => {
 
   useEffect(() => {
     const promise = dispatch(actGetOrders());
+    // console.log(`the length of order list is ${orderList.length}`);
 
     return () => {
       promise.abort();

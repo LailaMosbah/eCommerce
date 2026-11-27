@@ -1,6 +1,8 @@
 import { ShoppingCartItem } from "../index";
 import type { Product } from "../../../types";
 
+import styles from "./style.module.css";
+
 
 type CartItemListProps = {
     products: Product[],
@@ -18,7 +20,10 @@ export default function CartItemList({ products, changeQuantityHandler, removeCa
     // console.log(products)
     return (
         <>
-            {renderCartItems}
+            <div className={styles.cartItemList}>
+                {renderCartItems}
+            </div>
+
         </>
     )
 }

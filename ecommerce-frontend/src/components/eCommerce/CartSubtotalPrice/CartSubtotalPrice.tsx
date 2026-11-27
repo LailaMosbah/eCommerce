@@ -80,11 +80,9 @@ export default function CartSubtotalPrice({ products, userAccessToken }: CartSub
 
             {(userAccessToken) &&
                 <div className={styles.container}>
-                    <span>
-                        <Button variant="solid" onClick={() => setIsModalOpen(true)}>
-                            Place Order
-                        </Button>
-                    </span>
+                    <Button variant="solid" onClick={() => setIsModalOpen(true)}>
+                        Place Order
+                    </Button>
                 </div>
             }
 

@@ -1,0 +1,54 @@
+/* ============================================
+   CartItemList Styles
+   ============================================ */
+
+.cartItemList {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    width: 100%
+}
+
+/* Stagger entrance animation for each row */
+.cartItemList>* {
+    animation: itemEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cartItemList>*:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.cartItemList>*:nth-child(2) {
+    animation-delay: 0.10s;
+}
+
+.cartItemList>*:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.cartItemList>*:nth-child(4) {
+    animation-delay: 0.20s;
+}
+
+.cartItemList>*:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.cartItemList>*:nth-child(6) {
+    animation-delay: 0.30s;
+}
+
+@keyframes itemEnter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -8,14 +8,18 @@
 .product-row,
 .product-column {
     display: flex;
-    gap: 16px;
+    /* gap: 16px; */
     font-family: var(--font-family-base);
     color: var(--color-text-primary);
 }
 
 .product-row {
-    flex-direction: row;
-    align-items: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    /* background-color: red; */
 }
 
 .product-column {
@@ -35,8 +39,9 @@
 }
 
 .productImg-row {
-    width: 140px;
-    border-radius: var(--radius-md);
+    width: 120px;
+    flex-shrink: 0;
+    border-radius: var(--radius-lg);
 }
 
 .productImg-column {
@@ -66,8 +71,15 @@
 }
 
 .productInfo-row {
-    flex: 1;
+    /* flex: 1; */
+    /* take remaining space */
+    display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
+    /* title/price/buttons stack left */
+    gap: 8px;
+    min-width: 0;
 }
 
 .productInfo-column {

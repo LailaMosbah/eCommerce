@@ -1,35 +1,95 @@
+/* ============================================
+   ShoppingCartItem Styles
+   ============================================ */
+
 .cartItem {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #d4d4d6;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform var(--transition-base),
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+    animation: slideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Left accent bar that grows on hover */
+.cartItem::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--color-primary), var(--color-kids));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--transition-base);
+}
+
+.cartItem:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+}
+
+.cartItem:hover::before {
+    transform: scaleY(1);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Product block (left side) */
 .product {
     display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
-.productImg img {
-    height: 180px;
-    background-color: #f2f2f2;
-    display: block;
-}
 
-.productInfo {
-    margin-left: 10px;
-    display: flex;
-    flex-direction: column;
-    width: 140px;
-}
 
-.product h2 {
-    font-size: 16px;
-    margin-bottom: 12px;
-    width: 100%;
-}
 
-.product h3 {
-    font-size: 13px;
+
+/* Responsive */
+@media (max-width: 640px) {
+    .cartItem {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .product {
+        width: 100%;
+    }
+
+    .cartItemSelection {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-left: 0;
+        padding-top: 1rem;
+        border-left: none;
+        border-top: 1px dashed var(--color-border);
+    }
+
+
 }

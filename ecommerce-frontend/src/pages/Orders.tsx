@@ -8,6 +8,7 @@ import { ProductInfo } from "@components/eCommerce";
 
 // Ant design
 import { Table, Modal, Button } from "antd";
+import styles from "./styles/orders.module.css"
 
 
 // Main Function 
@@ -55,7 +56,7 @@ const Orders = () => {
     ];
 
     return (
-        <>
+        <div className={styles.orders}>
             <Modal
                 title="Products Details"
                 open={showModal}
@@ -63,19 +64,19 @@ const Orders = () => {
                 footer={null}
             >
                 {selectedProduct.map((el) => (
-                    <ProductInfo
-                        key={el.id}
-                        title={el.title}
-                        img={el.img}
-                        price={el.price}
-                        quantity={el.quantity}
-                        direction="column"
-                        style={{ marginBottom: "10px" }}
-                    />
+                    <div key={el.id} className={styles.orders__modalItem}>
+                        <ProductInfo
+                            title={el.title}
+                            img={el.img}
+                            price={el.price}
+                            quantity={el.quantity}
+                            direction="column"
+                        />
+                    </div>
                 ))}
             </Modal>
 
-            <h1>My Orders</h1>
+            <h1 className={styles.orders__title}>My Orders</h1>
 
             <Loading status={loading} error={error} type="table">
                 <Table
@@ -85,7 +86,7 @@ const Orders = () => {
                     pagination={false}
                 />
             </Loading>
-        </>
+        </div>
     );
 };
 
