@@ -32,13 +32,20 @@ export default function ContactUs() {
     const [form] = Form.useForm();
     const [submitting, setSubmitting] = useState(false);
 
-    const onFinish = async (values: { name: string; email: string; message: string }) => {
+    const onFinish = async () => {
         setSubmitting(true);
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 1200));
-        setSubmitting(false);
-        message.success("Thanks! We'll get back to you within 24 hours.");
-        form.resetFields();
+
+        try {
+            // Simulate API call
+            await new Promise((resolve) => setTimeout(resolve, 1200));
+
+            message.success("Thanks! We'll get back to you within 24 hours.");
+            form.resetFields();
+        } catch {
+            message.error("Something went wrong. Please try again.");
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
