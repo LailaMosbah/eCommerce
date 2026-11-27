@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Category as CategoryType } from "../../../types";
-import styles from "./Category.module.css";
+import styles from "./category.module.css";
 
 interface CategoryProps {
     category: CategoryType;
