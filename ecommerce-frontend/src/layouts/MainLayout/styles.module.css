@@ -5,6 +5,23 @@
     background-color: var(--color-bgMain);
 }
 
+/* .wrapper::before {
+    width: 380px;
+    height: 380px;
+    background: var(--color-primary) !important;
+    top: -120px;
+    right: -120px;
+}
+
+.wrapper::after {
+    width: 320px;
+    height: 320px;
+    background: var(--color-accent) !important;
+    bottom: -100px;
+    left: -100px;
+    animation-delay: -6s;
+} */
+
 .wrapper {
     margin-top: 30px;
     flex: 1;

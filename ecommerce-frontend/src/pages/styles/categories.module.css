@@ -23,7 +23,7 @@
     z-index: 0;
 }
 
-.page::before {
+/* .page::before {
     width: 320px;
     height: 320px;
     background: var(--color-primary);
@@ -39,7 +39,7 @@
     bottom: 60px;
     left: -100px;
     animation: floatBlob 16s ease-in-out infinite reverse;
-}
+} */
 
 @keyframes floatBlob {
 
